@@ -2,13 +2,10 @@
 layout: ../../layouts/MarkdownCollectionLayout.astro
 title: Folk tales of the East
 pubDate: 15 Aug 2025
-date: 2025-08-15T00:00:00.000Z
 author: The New Literati
-image:
-    url: pattern2.svg
-    color: var(--primary-yellow)
-    bgColor: var(--primary-blue)
-
+cover: ../../assets/images/patterns/pattern2.svg
+colorScheme: 1
+displayOrder: 2
 ---
 
 Greek myths have acquired a mythology all their own, but what about folktales from the East?  Specifically from China?  Whereas many edifices from Greece, Rome, and South America still stand tall, there is a notable divide in China between the past and present, so that when we think of ancient Chinese mythology, we see little more than dragons... and more dragons. So here is a collection of Chinese folktales, many directly taken from the oral tradition, with the requisite dragons (naturally), but also with unscruplous scholars, shapeshifters, transmogrified treasures, and odds and ends that have been handed down through the generations.

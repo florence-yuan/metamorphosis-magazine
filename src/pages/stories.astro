@@ -1,15 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FeaturedPosts from "../components/index/FeaturedPosts.astro";
-import FeaturedCharacters from "../components/index/FeaturedCharacters.astro";
+import { getCollection } from "astro:content";
 
 import "../styles/stories.css";
 
-const masthead = "The Metamorphosis";
-
-const allStories = Object.values(
-	import.meta.glob("./stories/*.md", { eager: true }),
-);
+const allStories = await getCollection('stories');
 ---
 
 <BaseLayout>
@@ -17,24 +12,24 @@ const allStories = Object.values(
 		<div class="stories">
 			<h1 class="heading">Stories</h1>
 			{
-				allStories.map((post: any, i) => (
-					<a href={post.url ? post.url : "#"} class="featured__post">
+				allStories.map(({data, id}) => (
+					<a href={`/stories/${id}`} class="featured__post">
 						<p class="fpost__date">
 							{new Date(
-								post.frontmatter.date,
+								data.date,
 							).toLocaleDateString()}
 						</p>
 						<div class="fpost__title">
-							{post.frontmatter.title}
+							{data.title}
 							<div class="post__arrow" />
 						</div>
 						<p class="fpost__author">
 							by {/* <a href="#" class="link"> */}
-							{post.frontmatter.author}
+							{data.author}
 							{/* </a> */}
 						</p>
 						<p class="fpost__desc">
-							{post.frontmatter.description}
+							{data.description}
 						</p>
 					</a>
 				))

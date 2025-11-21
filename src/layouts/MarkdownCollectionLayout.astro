@@ -1,32 +1,25 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import "../styles/collections.css";
-import allStoryUrls from "../pages/collections/collection_details.json";
 import { Image } from "astro:assets";
-// import bgPic from "../assets/images/pattern2.svg"
+import { getCollection } from "astro:content";
+import { getEntry } from "astro:content";
 
-const { frontmatter } = Astro.props;
-const textColor = frontmatter.image.color;
-const bgColor = frontmatter.image.bgColor;
-const bgImgPath = "/src/assets/images/patterns/" + frontmatter.image.url;
-
-const url_parts = frontmatter.url.split("/");
+const { frontmatter, url } = Astro.props;
+const [textColor, bgColor] = frontmatter.colorScheme === 2
+    ? ['var(--primary-blue)', 'var(--primary-yellow)']
+    : ['var(--primary-yellow)', 'var(--primary-blue)'];
+    
+const url_parts = url.split("/");
 const colUrl = url_parts[url_parts.length - 1];
 
-const colStoryUrls = allStoryUrls[colUrl];
+const allStories = await getCollection('stories');
+const colStories = allStories.filter(({ data }) => data.collection === colUrl);
 
-const allStories = Object.values(
-    import.meta.glob("../pages/stories/*.md", { eager: true }),
-);
+const curCol = await getEntry('storyCols', colUrl);
+const bgImg = curCol ? curCol.data.cover : null;
 
-const colStories = colStoryUrls.map((surl) =>
-    allStories.find((s) => s.file.includes(surl)),
-);
-
-const allBgImgs = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/patterns/*.svg');
-const bgImg = allBgImgs[bgImgPath] ? allBgImgs[bgImgPath]() : null;
-
-console.log(bgImg)
+console.log(colStories[0].data.collection)
 ---
 
 <BaseLayout>
@@ -46,25 +39,22 @@ console.log(bgImg)
             </div>
             <div class="col__stories">
                 {
-                    colStories.map(({ url, frontmatter }) => (
-                        <a href={url ? url : "#"} class="featured__post">
+                    colStories.map(({ data, id }) => (
+                        <a href={`/stories/${id}`} class="featured__post">
                             <p class="fpost__date">
                                 {new Date(
-                                    frontmatter.date,
+                                    data.pubDate,
                                 ).toLocaleDateString()}
                             </p>
                             <div class="fpost__title">
-                                {frontmatter.title}
+                                {data.title}
                                 <div class="post__arrow" />
                             </div>
-                            <p class="fpost__author">by {frontmatter.author}</p>
-                            <p class="fpost__desc">{frontmatter.description}</p>
+                            <p class="fpost__author">by {data.author}</p>
+                            <p class="fpost__desc">{data.description}</p>
                         </a>
                     ))
                 }
-                <!--                 {colStories.map(story => (
-                    <a href={story.url} class="col__story">{story.frontmatter.title}</a>
-                ))} -->
             </div>
         </main>
     </article>

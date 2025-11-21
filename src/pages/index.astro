@@ -1,17 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FeaturedPosts from "../components/index/FeaturedPosts.astro";
-import * as collection1 from "./collections/ekphrasis.md";
-import * as collection2 from "./collections/folktales_of_the_east.md";
-import * as collection3 from "./collections/exiles.md";
+
+import { getCollection } from "astro:content";
 
 import "../styles/index.css";
 
-/* const collections = Object.values(
-	import.meta.glob("./collections/*.md", { eager: true }),
-); */
-
-const collections = [collection1, collection2, collection3];
+const collections = (await getCollection('storyCols')).sort(
+	(c1, c2) => c1.data.displayOrder - c2.data.displayOrder
+);
 ---
 
 <BaseLayout>
@@ -54,14 +51,14 @@ const collections = [collection1, collection2, collection3];
 			</div>
 			<div class="window-gallery">
 				{
-					collections.map((col: any, i) => (
-						<a href={col.url} class="window-wrapper">
+					collections.map(({ data, id }) => (
+						<a href={`collections/${id}`} class="window-wrapper">
 							<div class="window__content">
 								<div class="window__title">
-									{col.frontmatter.title}
+									{data.title}
 								</div>
 								<div class="window__author">
-									{col.frontmatter.author}
+									{data.author}
 								</div>
 							</div>
 						</a>

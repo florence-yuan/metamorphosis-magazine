@@ -5,6 +5,9 @@ import { getCollection } from "astro:content";
 import "../styles/stories.css";
 
 const allStories = await getCollection('stories');
+const sortedStories = allStories.sort((s1, s2) => (
+	new Date(s2.data.date) - new Date(s1.data.date)
+));
 ---
 
 <BaseLayout>
@@ -12,7 +15,7 @@ const allStories = await getCollection('stories');
 		<div class="stories">
 			<h1 class="heading">Stories</h1>
 			{
-				allStories.map(({data, id}) => (
+				sortedStories.map(({data, id}) => (
 					<a href={`/stories/${id}`} class="featured__post">
 						<p class="fpost__date">
 							{new Date(

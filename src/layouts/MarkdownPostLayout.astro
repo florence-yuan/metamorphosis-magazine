@@ -35,7 +35,7 @@ const {frontmatter} = Astro.props;
         </main>
         <footer>
             <div class="post__tags">
-                {frontmatter.tags.map((tag : string) => (
+                {frontmatter.tags && frontmatter.tags.map((tag : string) => (
                     <div class="tag no-underline">
                         {tag}
                     </div>
